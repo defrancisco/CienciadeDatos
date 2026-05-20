@@ -1,0 +1,39 @@
+💡 Preguntas Inteligentes / Respuestas para decirle al profesor a las 19:45
+Si te preguntan qué probaste o te piden que expongas, acá tenés las respuestas armadas:
+
+"¿Qué es y para qué sirve el shuffle en el split?"
+
+Respuesta: Sirve para mezclar como un mazo de cartas los datos antes de cortarlos. Es súper importante porque a veces los datasets vienen ordenados 
+(ej. todas las flores tipo A primero, luego las B). Si corto sin mezclar, mi set de entrenamiento podría no ver nunca flores tipo C, y el modelo no aprendería a reconocerlas.
+
+"¿Qué es el random_state?"
+
+Respuesta: Es una semilla para la aleatoriedad. Asegura que la partición sea siempre exactamente igual cada vez que corro la celda. 
+Permite que el experimento sea reproducible y que si comparo dos modelos, lo haga con los mismos datos.
+
+"¿Por qué aplicaste escalado (MinMaxScaler) al KNN pero no era tan vital en los Árboles?"
+
+Respuesta: Porque KNN se basa en medir distancias geométricas (Euclidiana o Manhattan). 
+Si una columna tiene valores de miles y otra de 1 a 5, la de miles dominaría el cálculo matemáticamente. 
+Al escalar, dejamos todo entre 0 y 1. Los árboles de decisión, en cambio, solo separan datos basándose en reglas ("mayor o menor a..."), así que no les afecta la escala de los valores.
+
+"¿Qué pasa con los datasets desbalanceados?" (Mencionado en tu apunte sobre Fraudes de Tarjeta):
+
+Respuesta: Si tengo 99 transacciones normales y 1 fraude, un modelo que siempre diga "Todo es normal" va a tener un Accuracy del 99%, pero es inútil porque falló en detectar el único fraude. En datasets desbalanceados el Accuracy miente, y se usan métricas como Matriz de Confusión, Precisión y Recall.
+
+
+Aclarando Conceptos: Patrones, Algoritmos y Modelos
+Patrón: Es una relación oculta en los datos. Por ejemplo: "Las casas con más de 3 habitaciones suelen costar más de $100.000". El patrón existe en la realidad.
+
+Algoritmo: Es la receta matemática (el "detective") que usamos para descubrir ese patrón.
+
+Modelo: Es el resultado final. Es el algoritmo una vez que ya "aprendió" los patrones y está listo para predecir.
+
+¿Qué diferencia hay entre Árboles, KNN y Random Forest?
+Todos son algoritmos de Aprendizaje Supervisado, pero piensan muy distinto:
+
+KNN (K-Vecinos Más Cercanos): Se basa en la distancia. Su filosofía es "Dime con quién andas y te diré quién eres". Si el nuevo dato está rodeado de 5 puntos azules, asume que es azul. Le importa mucho que los datos estén escalados (para que la distancia se mida bien).
+
+Árbol de Decisión: Se basa en reglas de corte (umbrales). Hace un diagrama de flujo con preguntas de Sí/No (ej: "¿La edad es mayor a 30?"). No le importa la distancia, por eso no necesita escalado. El problema es que a veces memoriza demasiado los datos (hace Overfitting).
+
+Random Forest (Bosque Aleatorio): Como un Árbol solo se puede equivocar, el Random Forest crea cientos de árboles distintos y los hace votar. Es más lento, es una "caja negra" (difícil de leer para un humano), pero es súper preciso y evita el overfitting.
